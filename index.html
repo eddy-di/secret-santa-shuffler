@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secret Santa Lottery</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-phase="title">
+
+<svg id="scene" viewBox="0 -140 1000 1140" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <g id="decor-wall"></g>
+  <g id="shelves"></g>
+
+  <g id="santa">
+    <path d="M318 700 V520 Q318 425 420 415 H580 Q682 425 682 520 V700Z" fill="#f7f7f2"/>
+    <path d="M352 700 V424 Q385 414 430 414 L500 560 L570 414 Q615 414 648 424 V700Z" fill="#d9352b"/>
+    <path d="M500 560 V700" stroke="#a3231d" stroke-width="5"/>
+    <g fill="#f7c437"><circle cx="520" cy="590" r="8"/><circle cx="520" cy="625" r="8"/></g>
+    <g id="head">
+      <circle cx="402" cy="305" r="19" fill="#e79c78"/><circle cx="598" cy="305" r="19" fill="#e79c78"/>
+      <rect x="405" y="215" width="190" height="180" rx="80" fill="#f2b591"/>
+      <path d="M400 290 Q408 338 450 334 H550 Q592 338 600 290 Q622 420 560 468 Q500 520 440 468 Q378 420 400 290Z" fill="#f7f7f2"/>
+      <ellipse id="mouth" cx="500" cy="372" rx="20" ry="8" fill="#8c2a22"/>
+      <path d="M500 338 Q462 318 428 352 Q462 378 500 354 Q538 378 572 352 Q538 318 500 338Z" fill="#dfe9e4"/>
+      <circle cx="500" cy="322" r="19" fill="#e0734f"/>
+      <g id="eyes-open" fill="#0b2e33"><circle cx="458" cy="288" r="9"/><circle cx="542" cy="288" r="9"/></g>
+      <g id="eyes-shut" fill="none" stroke="#0b2e33" stroke-width="7" stroke-linecap="round"><path d="M444 292 Q458 276 472 292"/><path d="M528 292 Q542 276 556 292"/></g>
+      <g id="brows" stroke="#f7f7f2" stroke-width="13" stroke-linecap="round"><path d="M440 264 L474 260"/><path d="M526 260 L560 264"/></g>
+      <path d="M412 232 Q420 110 530 92 Q610 96 640 190 Q600 168 578 176 Q592 205 590 232Z" fill="#d9352b"/>
+      <path d="M578 176 Q560 150 530 146" fill="none" stroke="#a3231d" stroke-width="5" stroke-linecap="round"/>
+      <circle id="pompom" cx="642" cy="200" r="25" fill="#f7f7f2"/>
+      <rect x="392" y="214" width="216" height="40" rx="20" fill="#f7f7f2"/>
+    </g>
+    <g id="bowtie" fill="#f7c437"><path d="M500 492 L455 468 V518Z"/><path d="M500 492 L545 468 V518Z"/><circle cx="500" cy="493" r="11" fill="#d99a1c"/></g>
+  </g>
+
+  <g id="arms" fill="none" stroke-linecap="round" stroke-linejoin="round"></g>
+
+  <rect x="-3000" y="628" width="7000" height="100" fill="#e0a23b"/>
+  <rect x="-3000" y="674" width="7000" height="60" fill="#a8681f"/>
+  <rect x="-3000" y="688" width="7000" height="3000" fill="#74351f"/>
+  <g id="panels" fill="#632a18"></g>
+  <g class="plaques">
+    <rect x="125" y="712" width="180" height="50" rx="8" fill="#e0a23b"/><text x="215" y="748" data-t="numbers"></text>
+    <rect x="695" y="712" width="180" height="50" rx="8" fill="#e0a23b"/><text x="785" y="748" data-t="names"></text>
+  </g>
+
+  <g id="decor-bar"></g>
+  <g id="bottles"></g>
+  <g id="flying"></g>
+</svg>
+
+<h1 id="title" data-t="title"></h1>
+<ol id="rail"></ol>
+
+<div id="tickets"></div>
+<template id="ticket">
+  <div class="ticket">
+    <div class="ticket-name"><span></span><small></small></div>
+    <div class="ticket-number"></div>
+  </div>
+</template>
+<section id="choice" aria-labelledby="choice-name" hidden>
+  <h2 id="choice-name"></h2>
+  <p data-t="choiceHint"></p>
+  <ul id="choice-list"></ul>
+</section>
+<p id="live" class="sr" aria-live="assertive"></p>
+
+<div id="controls">
+  <p id="finale" data-t="finale"></p>
+  <form id="containers">
+    <fieldset><legend data-t="containerLegend"></legend></fieldset>
+  </form>
+  <form id="modes">
+    <fieldset>
+      <legend class="sr" data-t="modeLegend"></legend>
+      <label><input type="radio" name="mode" value="shuffle"><span data-t="shuffle"></span></label>
+      <label><input type="radio" name="mode" value="minds"><span data-t="minds"></span></label>
+    </fieldset>
+    <p class="for-shuffle" data-t="shuffleHint"></p>
+    <p class="for-minds" data-t="mindsHint"></p>
+  </form>
+  <button id="main" type="button"></button>
+  <div class="links">
+    <button id="moves-open" type="button" data-t="seeMoves" hidden></button>
+    <button id="minor" type="button"></button>
+    <button id="language" type="button" data-t="otherLanguage"></button>
+  </div>
+</div>
+
+<dialog id="setup" aria-labelledby="setup-h">
+  <form method="dialog" novalidate>
+    <h2 id="setup-h" data-t="setupTitle"></h2>
+    <p data-t="setupText"></p>
+    <ol id="rows"></ol>
+    <button type="button" id="add" data-t="addPerson"></button>
+    <p id="error" role="alert"></p>
+    <div class="actions"><button type="button" class="plain" data-close data-t="cancel"></button><button type="submit" class="strong" data-t="saveNames"></button></div>
+  </form>
+</dialog>
+
+<dialog id="reset" aria-labelledby="reset-h">
+  <h2 id="reset-h" data-t="resetTitle"></h2>
+  <p data-t="resetText"></p>
+  <div class="actions"><button type="button" class="plain" data-close data-t="resetNo"></button><button type="button" class="strong" id="reset-yes" data-t="resetYes"></button></div>
+</dialog>
+
+<dialog id="moves" aria-labelledby="moves-h">
+  <h2 id="moves-h" data-t="allMoves"></h2>
+  <ol id="moves-list"></ol>
+  <div class="actions"><button type="button" class="strong" data-close data-t="close"></button></div>
+</dialog>
+
+<dialog id="warning" role="alertdialog" aria-labelledby="warning-h" aria-describedby="warning-text">
+  <h2 id="warning-h"></h2>
+  <p id="warning-text"></p>
+  <div class="actions"><button type="button" class="strong" data-close data-t="chooseAgain"></button></div>
+</dialog>
+
+<script src="players.js"></script>
+<script src="draw.js"></script>
+<script src="strings.js"></script>
+<script src="containers.js"></script>
+<script src="decor.js"></script>
+<script src="scene.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
